@@ -22,7 +22,6 @@ const nameEl = document.getElementById("heroName");
 const fullName = nameEl.textContent.trim();
 nameEl.setAttribute("aria-label", fullName);
 nameEl.textContent = "";
-nameEl.style.position = "relative";
 
 let i = 0;
 fullName.split(" ").forEach((word, w) => {
@@ -42,23 +41,8 @@ fullName.split(" ").forEach((word, w) => {
   nameEl.appendChild(wordSpan);
 });
 
-// Stretch one gradient across the whole name (instead of one per letter)
-function alignNameGradient() {
-  const width = nameEl.offsetWidth;
-  nameEl.querySelectorAll(".letter").forEach((letter) => {
-    letter.style.setProperty("--name-width", width + "px");
-    letter.style.setProperty("--letter-offset", -letter.offsetLeft + "px");
-  });
-}
-alignNameGradient();
-window.addEventListener("resize", alignNameGradient);
-document.fonts && document.fonts.ready.then(alignNameGradient);
-
 // ===== Back-to-top button: shows after you scroll past the intro =====
 const backToTop = document.getElementById("backToTop");
 window.addEventListener("scroll", () => {
   backToTop.classList.toggle("visible", window.scrollY > window.innerHeight * 0.6);
 }, { passive: true });
-
-// ===== Footer year =====
-document.getElementById("year").textContent = new Date().getFullYear();

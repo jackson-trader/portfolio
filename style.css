@@ -11,7 +11,7 @@
   --accent: #4f46e5;
   --accent-soft: rgba(79, 70, 229, 0.09);
   --gradient: linear-gradient(135deg, #5b52ee 0%, #4338ca 100%);
-  --name-gradient: linear-gradient(100deg, #18181b 35%, #4f46e5 100%);
+  --name-gradient: linear-gradient(to top, #6366f1 0%, #312e81 100%);
   --shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 14px rgba(24, 24, 27, 0.04);
   --shadow-hover: 0 14px 34px rgba(79, 70, 229, 0.16);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -27,7 +27,7 @@
   --accent: #818cf8;
   --accent-soft: rgba(129, 140, 248, 0.12);
   --gradient: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
-  --name-gradient: linear-gradient(100deg, #ececf1 35%, #818cf8 100%);
+  --name-gradient: linear-gradient(to top, #818cf8 0%, #e0e7ff 100%);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(129, 140, 248, 0.25);
 }
@@ -182,8 +182,6 @@ img { max-width: 100%; display: block; }
 .name .letter {
   display: inline-block;
   background: var(--name-gradient);
-  background-size: var(--name-width, 100%) 100%;
-  background-position: var(--letter-offset, 0) 0;
   -webkit-background-clip: text;
           background-clip: text;
   color: transparent;
@@ -288,15 +286,7 @@ img { max-width: 100%; display: block; }
   letter-spacing: -0.025em;
   margin-bottom: 44px;
 }
-.section-title::after {
-  content: "";
-  display: block;
-  width: 44px;
-  height: 4px;
-  margin: 14px auto 0;
-  border-radius: 4px;
-  background: var(--gradient);
-}
+.section-title .accent { color: var(--accent); }
 
 .about-text {
   max-width: 660px;
@@ -367,13 +357,19 @@ img { max-width: 100%; display: block; }
   gap: 24px;
 }
 .project-card { overflow: hidden; display: flex; flex-direction: column; }
+.project-image-wrap {
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
 .project-image {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-bottom: 1px solid var(--border);
+  transition: transform 0.6s var(--ease);
 }
+.project-card:hover .project-image { transform: scale(1.05); }
 .project-body {
   padding: 22px 24px 24px;
   display: flex;
@@ -528,7 +524,8 @@ img { max-width: 100%; display: block; }
     animation-name: fade-only !important;
   }
   .theme-toggle:hover, .hero-socials a:hover, .btn:hover, .card:hover,
-  .icon-link:hover, .more-link:hover, .skill:hover, .back-to-top.visible:hover {
+  .icon-link:hover, .more-link:hover, .skill:hover, .back-to-top.visible:hover,
+  .project-card:hover .project-image {
     transform: none !important;
   }
 }
