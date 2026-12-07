@@ -1,6 +1,6 @@
 const root = document.documentElement;
 
-// ===== Light / dark toggle with a smooth fade =====
+// ===== Light / dark toggle =====
 const toggle = document.getElementById("themeToggle");
 toggle.addEventListener("click", () => {
   const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -10,7 +10,7 @@ toggle.addEventListener("click", () => {
   setTimeout(() => root.classList.remove("theme-fade"), 550);
 });
 
-// If the visitor never picked a theme, follow their device when it changes
+// Follow the client's device theme for the webpage
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
   let saved = null;
   try { saved = localStorage.getItem("theme"); } catch (err) {}
@@ -25,7 +25,6 @@ nameEl.textContent = "";
 
 let i = 0;
 fullName.split(" ").forEach((word, w) => {
-  // A real space character, so selecting the name highlights it as one block
   if (w > 0) nameEl.appendChild(document.createTextNode(" "));
   const wordSpan = document.createElement("span");
   wordSpan.style.whiteSpace = "nowrap";
@@ -41,7 +40,7 @@ fullName.split(" ").forEach((word, w) => {
   nameEl.appendChild(wordSpan);
 });
 
-// ===== Back-to-top button: shows after you scroll past the intro =====
+// ===== Back-to-top button =====
 const backToTop = document.getElementById("backToTop");
 window.addEventListener("scroll", () => {
   backToTop.classList.toggle("visible", window.scrollY > window.innerHeight * 0.6);
